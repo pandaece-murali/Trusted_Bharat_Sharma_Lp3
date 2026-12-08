@@ -4,7 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+    ...(process.env.VERCEL
+      ? {}
+      : { turbopackPluginRuntimeStrategy: "forceWorkerThreads" as const }),
   },
   cacheComponents: true,
   partialPrefetching: true,
